@@ -10,7 +10,7 @@ import Compare from './pages/Compare'
 
 export default function App() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-700 antialiased">
+    <div className="flex min-h-screen flex-col bg-transparent font-sans text-slate-700 antialiased">
       {/* Top Premium Navigation Bar */}
       <Navbar />
 
@@ -49,3 +49,4 @@ export default function App() {
     </div>
   )
 }
+

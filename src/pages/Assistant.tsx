@@ -133,7 +133,7 @@ export default function Assistant() {
         </p>
       </div>
 
-      <section className="rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50 via-white to-cyan-50 p-4 sm:p-5">
+      <section className="rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-white/85 to-cyan-50/90 p-4 shadow-sm backdrop-blur-sm sm:p-5">
         <div className="flex items-center gap-2 text-sm font-bold text-navy-900"><Languages size={18} className="text-royal" /> Choose your language</div>
         <p className="mt-1 text-xs text-slate-600">Auto-detect is best if you mix Hindi and English. Marwari support is conversational; for complex official terms, I can explain in Hinglish too.</p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -164,7 +164,7 @@ export default function Assistant() {
 
       {/* Main Conversation Window */}
       <div
-        className="rounded-2xl border border-slate-200/90 bg-white shadow-card flex flex-col min-h-[440px] max-h-[580px]"
+        className="rounded-2xl border border-slate-200/90 bg-white/90 shadow-card flex flex-col min-h-[440px] max-h-[580px] backdrop-blur-sm"
         aria-live="polite"
       >
         {/* Messages Stream */}
@@ -261,3 +261,4 @@ export default function Assistant() {
     </div>
   )
 }
+

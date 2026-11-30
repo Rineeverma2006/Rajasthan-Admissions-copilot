@@ -31,7 +31,7 @@ export default function Navbar() {
   const closeMobile = () => setMobileOpen(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-2xs">
+    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/92 backdrop-blur-md shadow-2xs">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand / Logo */}
         <Link
@@ -188,3 +188,4 @@ export default function Navbar() {
     </header>
   )
 }
+

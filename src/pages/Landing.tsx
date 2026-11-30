@@ -6,7 +6,6 @@ import {
   MessageSquare,
   Sparkles,
   ArrowRight,
-  CheckCircle2,
   SlidersHorizontal,
   Building2,
   FileCheck2,
@@ -98,24 +97,37 @@ export default function Landing() {
 
   return (
     <div className="space-y-10 pb-12">
-      {/* Chatbot-first hero: the core product experience */}
-      <section className="relative overflow-hidden rounded-3xl border border-indigo-200 bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-900 px-5 py-8 text-white shadow-2xl sm:px-10 sm:py-12">
-        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-violet-500/20 blur-3xl" />
-        <div className="absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" />
-        <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.05fr_.95fr]">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-violet-300/30 bg-white/10 px-3 py-1 text-xs font-semibold text-violet-100"><Sparkles size={14} /> Your AI-first B.E. / B.Tech guide</span>
-            <h1 className="mt-5 max-w-2xl font-heading text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">Rajasthan engineering admissions, <span className="text-cyan-300">samjho apni bhasha mein.</span></h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-indigo-100 sm:text-base">Ask about REAP, eligibility, branches, documents and counselling in English, हिन्दी, Hinglish or Marwari. Clear guidance, with official-source checks for important details.</p>
-            <div className="mt-5 flex flex-wrap gap-2">{['English', 'हिन्दी', 'Hinglish', 'मारवाड़ी'].map(language => <span key={language} className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white">{language}</span>)}</div>
-            <Link to="/assistant" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-cyan-200"><MessageSquare size={17} /> Chat with Admission Copilot <ArrowRight size={16} /></Link>
-            <p className="mt-3 text-xs text-indigo-200">Focused only on Rajasthan B.E./B.Tech admissions through REAP.</p>
+      {/* Focused introduction card */}
+      <section className="relative isolate overflow-hidden rounded-[1.75rem] border border-white/80 bg-white/75 px-5 py-9 shadow-[0_24px_80px_rgba(15,23,42,0.12)] backdrop-blur-lg sm:px-10 sm:py-14">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/45 via-white/10 to-royal-50/35" />
+        <div className="relative mx-auto max-w-4xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-royal-200/80 bg-white/70 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-royal-800 shadow-sm sm:text-xs">
+            <Sparkles size={14} aria-hidden="true" /> YOUR AI-FIRST B.E. / B.TECH GUIDE
+          </span>
+          <h1 className="mx-auto mt-5 max-w-4xl font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:mt-6 sm:text-5xl lg:text-6xl">
+            Rajasthan engineering admissions, <span className="text-royal">samjho apni bhasha mein.</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-slate-700 sm:mt-6 sm:text-base lg:text-lg">
+            Ask about REAP, eligibility, branches, documents and counselling in English, हिन्दी, Hinglish or Marwari. Clear guidance, with official-source checks for important details.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Supported languages">
+            {['English', 'हिन्दी', 'Hinglish', 'मारवाड़ी'].map(language => (
+              <span key={language} className="rounded-full border border-slate-200/90 bg-white/75 px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm sm:text-sm">
+                {language}
+              </span>
+            ))}
           </div>
-          <div className="rounded-2xl border border-white/15 bg-white/10 p-4 shadow-xl backdrop-blur-md sm:p-5">
-            <div className="flex items-center gap-3 border-b border-white/10 pb-4"><div className="grid h-11 w-11 place-items-center rounded-xl bg-cyan-300 text-slate-950"><MessageSquare size={22} /></div><div><p className="font-bold text-white">Ask your admission question</p><p className="mt-0.5 text-xs text-indigo-200">English · Hindi · Hinglish · Marwari</p></div><span className="ml-auto rounded-full bg-emerald-400/15 px-2 py-1 text-[10px] font-bold text-emerald-200">AI CHAT</span></div>
-            <div className="space-y-3 py-4"><div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-white/10 p-3 text-sm text-indigo-50">Mhari JEE Main rank su B.Tech college mil sake?</div><div className="ml-auto max-w-[92%] rounded-2xl rounded-tr-sm bg-cyan-300 p-3 text-sm font-medium text-slate-950">Apni rank, category aur Rajasthan domicile status batao. Main available REAP information ke basis par options samjhaunga—bina cutoff guess kiye.</div><div className="flex flex-wrap gap-2 pt-1">{['Eligibility kya hai?', 'College kaise choose karun?', 'REAP documents'].map(question => <Link key={question} to="/assistant" className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-white transition hover:bg-white/10">{question}</Link>)}</div></div>
-            <Link to="/assistant" className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/15">Open full chatbot <ArrowRight size={15} /></Link>
-          </div>
+          <Link
+            to="/assistant"
+            className="mt-7 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-royal px-5 py-3 text-sm font-bold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-royal-700 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal sm:mt-8 sm:px-6 sm:text-base"
+          >
+            <MessageSquare size={17} aria-hidden="true" />
+            Chat with Admission Copilot
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <p className="mt-3 text-xs font-medium text-slate-600 sm:text-sm">
+            Focused only on Rajasthan B.E./B.Tech admissions through REAP.
+          </p>
         </div>
       </section>
       <section className="flex flex-col gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
@@ -123,7 +135,7 @@ export default function Landing() {
         <a href="https://reaprajasthan.co.in/" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-bold text-amber-950 transition hover:bg-amber-100">Official REAP portal <ArrowRight size={14} /></a>
       </section>
       {/* Compact college search strip */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-5">
+      <section className="rounded-2xl border border-slate-200/90 bg-white/88 p-4 shadow-card backdrop-blur-sm sm:p-5">
         <form onSubmit={handleSearchSubmit} className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search size={17} className="pointer-events-none absolute left-3.5 top-3.5 text-slate-400" />
@@ -152,7 +164,7 @@ export default function Landing() {
               <Link
                 key={item.title}
                 to={item.to}
-                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-royal/40 hover:shadow-card-hover"
+                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/90 p-6 shadow-card backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-royal/40 hover:shadow-card-hover"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -231,7 +243,7 @@ export default function Landing() {
       </section>
 
       {/* 4. HOW IT WORKS SECTION */}
-      <section className="rounded-3xl bg-gradient-to-b from-slate-100 to-white p-8 sm:p-12 border border-slate-200/80 shadow-xs">
+      <section className="rounded-3xl border border-slate-200/80 bg-gradient-to-b from-slate-100/90 to-white/88 p-8 shadow-xs backdrop-blur-sm sm:p-12">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <span className="tag-royal">Effortless REAP Guidance</span>
           <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900">
@@ -248,7 +260,7 @@ export default function Landing() {
             return (
               <div
                 key={s.step}
-                className="relative rounded-2xl bg-white p-6 border border-slate-200/70 shadow-card flex flex-col items-start"
+                className="relative flex flex-col items-start rounded-2xl border border-slate-200/70 bg-white/90 p-6 shadow-card backdrop-blur-sm"
               >
                 <div className="flex items-center justify-between w-full mb-4">
                   <div className="grid h-12 w-12 place-items-center rounded-xl bg-navy-900 text-gold-400">
@@ -302,3 +314,4 @@ export default function Landing() {
     </div>
   )
 }
+
