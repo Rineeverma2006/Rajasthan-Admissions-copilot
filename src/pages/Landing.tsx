@@ -119,7 +119,7 @@ export default function Landing() {
         }
       })
     }, { threshold: 0.12 })
-    document.querySelectorAll('.story-reveal').forEach(element => revealObserver.observe(element))
+    document.querySelectorAll('.story-reveal, .story-motion').forEach(element => revealObserver.observe(element))
     const heroTitle = document.querySelector('.story-hero h1')
     if (heroTitle) revealObserver.observe(heroTitle)
 
@@ -177,26 +177,26 @@ export default function Landing() {
 
       <section id="intro" className="story-section story-hero">
         <div className="story-hero__topline">
-          <span>Rajasthan <i /> REAP 2026</span>
-          <span className="hidden sm:inline">A considered guide to your next step</span>
+          <span className="story-motion story-motion--from-left">Rajasthan <i /> REAP 2026</span>
+          <span className="hidden sm:inline story-motion story-motion--from-right">A considered guide to your next step</span>
         </div>
         <div className="story-hero__content">
-          <span className="story-kicker"><Sparkles size={14} /> YOUR RAJASTHAN ADMISSIONS GUIDE</span>
+          <span className="story-kicker story-motion story-motion--zoom"><Sparkles size={14} /> YOUR RAJASTHAN ADMISSIONS GUIDE</span>
           <h1><span>Rajasthan</span><em>Admissions</em></h1>
-          <p className="story-hero__hello">Namaste, future engineer.</p>
-          <p className="story-hero__description">
+          <p className="story-hero__hello story-motion story-motion--from-left">Namaste, future engineer.</p>
+          <p className="story-hero__description story-motion story-motion--from-right">
             A clearer way through REAP. Guidance in English, हिन्दी, Hinglish and Marwari.
           </p>
-          <div className="story-hero__actions">
+          <div className="story-hero__actions story-motion story-motion--zoom">
             <a href="#assistant" className="story-button story-button--light">Ask the copilot <ArrowDown size={15} /></a>
             <a href="#tools" className="story-button story-button--outline">Explore the guide <ArrowRight size={15} /></a>
           </div>
-          <span className="story-hero__scroll"><span /> SCROLL TO EXPLORE</span>
+          <span className="story-hero__scroll story-motion story-motion--from-left"><span /> SCROLL TO EXPLORE</span>
         </div>
-        <div className="story-hero__orb" aria-label="Animated Rajasthan admission assistant">
+        <a href="#chatbox" className="story-hero__orb story-motion story-motion--zoom" aria-label="Open Rinee chat" title="Open Rinee chat">
           <AssistantOrb />
           <span>Ask Rinee</span>
-        </div>
+        </a>
         <div className="story-hero__aside" aria-hidden="true"><span>01</span><span>05</span><i /></div>
       </section>
 
@@ -214,7 +214,7 @@ export default function Landing() {
             <p className="story-small-note"><Check size={15} /> Focused on Rajasthan B.E./B.Tech admissions through REAP.</p>
             <a href="#pathway" className="story-text-link">See how it works <ArrowRight size={15} /></a>
           </div>
-          <div className="story-chat-frame story-reveal story-reveal--delay">
+          <div id="chatbox" className="story-chat-frame story-reveal story-reveal--delay">
             <div className="story-chat-frame__top"><span><i /> COPILOT ONLINE</span><Link to="/assistant">Open full chat <ArrowUpRight size={14} /></Link></div>
             <Assistant embedded />
           </div>
