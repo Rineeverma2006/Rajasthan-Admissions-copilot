@@ -114,11 +114,14 @@ export default function Landing() {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible')
-          revealObserver.unobserve(entry.target)
+        } else {
+          entry.target.classList.remove('is-visible')
         }
       })
     }, { threshold: 0.12 })
     document.querySelectorAll('.story-reveal').forEach(element => revealObserver.observe(element))
+    const heroTitle = document.querySelector('.story-hero h1')
+    if (heroTitle) revealObserver.observe(heroTitle)
 
     const sectionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
