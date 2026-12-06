@@ -14,6 +14,7 @@ type ChatLanguage = 'auto' | 'english' | 'hindi' | 'hinglish' | 'marwari'
 interface SpeechResultLike { 0: { transcript: string }; isFinal?: boolean }
 interface SpeechRecognitionLike {
   lang: string
+  interimResults?: boolean
   onresult: ((event: { results: ArrayLike<SpeechResultLike> }) => void) | null
   onerror: ((event: { error: string }) => void) | null
   onend: (() => void) | null
@@ -86,6 +87,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
     setVoiceError('')
     const recognition = new SpeechRecognition()
     recognition.lang = language === 'english' ? 'en-IN' : language === 'auto' ? 'en-IN' : 'hi-IN'
+    recognition.interimResults = false
     recognition.onresult = event => {
       const latest = event.results[event.results.length - 1]
       if (latest?.[0]?.transcript) setInput(current => `${current}${current ? ' ' : ''}${latest[0].transcript}`)
