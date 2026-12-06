@@ -9,7 +9,8 @@ import Assistant from './pages/Assistant'
 import Compare from './pages/Compare'
 
 export default function App() {
-  const isHome = useLocation().pathname === '/'
+  const location = useLocation()
+  const isHome = location.pathname === '/'
 
   return (
     <div className={`app-shell flex min-h-screen flex-col bg-transparent font-sans text-slate-700 antialiased ${isHome ? 'app-shell--home' : ''}`}>
@@ -17,8 +18,8 @@ export default function App() {
       <Navbar />
 
       {/* Main Content Area */}
-      <main className="app-main mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        <Routes>
+      <main key={location.pathname} className="app-main page-enter mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <Routes location={location}>
           <Route path="/" element={<Landing />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/predictor" element={<Predictor />} />

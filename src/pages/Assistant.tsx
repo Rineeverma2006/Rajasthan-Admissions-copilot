@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Send, Bot, User, Sparkles, RotateCcw, HelpCircle, BookOpen, ShieldAlert, Languages } from 'lucide-react'
+import { Send, Bot, User, Sparkles, RotateCcw, HelpCircle, BookOpen, ShieldAlert, Languages, Mic, MicOff, Volume2, VolumeX } from 'lucide-react'
 import { SUGGESTED } from '../lib/chat'
 import AssistantOrb from '../components/AssistantOrb'
 
@@ -11,6 +11,16 @@ interface Message {
 
 interface ApiMessage { role: 'user' | 'assistant'; content: string }
 type ChatLanguage = 'auto' | 'english' | 'hindi' | 'hinglish' | 'marwari'
+interface SpeechResultLike { 0: { transcript: string }; isFinal?: boolean }
+interface SpeechRecognitionLike {
+  lang: string
+  onresult: ((event: { results: ArrayLike<SpeechResultLike> }) => void) | null
+  onerror: ((event: { error: string }) => void) | null
+  onend: (() => void) | null
+  start: () => void
+  stop: () => void
+}
+type SpeechWindow = Window & { SpeechRecognition?: new () => SpeechRecognitionLike; webkitSpeechRecognition?: new () => SpeechRecognitionLike }
 const LANGUAGES: { id: ChatLanguage; label: string; helper: string }[] = [
   { id: 'auto', label: 'Auto detect', helper: 'Match my language' },
   { id: 'english', label: 'English', helper: 'Clear English' },
@@ -31,7 +41,11 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
   const [language, setLanguage] = useState<ChatLanguage>('auto')
   const [isTyping, setIsTyping] = useState(false)
   const [apiError, setApiError] = useState('')
+  const [isListening, setIsListening] = useState(false)
+  const [voiceReplies, setVoiceReplies] = useState(false)
+  const [voiceError, setVoiceError] = useState('')
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null)
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -40,6 +54,56 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
   useEffect(() => {
     scrollToBottom()
   }, [messages, isTyping])
+
+  useEffect(() => () => {
+    recognitionRef.current?.stop()
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+  }, [])
+
+  const speak = (text: string) => {
+    if (!('speechSynthesis' in window)) {
+      setVoiceError('Voice playback is not available in this browser.')
+      return
+    }
+    window.speechSynthesis.cancel()
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = language === 'english' ? 'en-IN' : language === 'auto' ? 'en-IN' : 'hi-IN'
+    utterance.rate = 0.96
+    window.speechSynthesis.speak(utterance)
+  }
+
+  const toggleListening = () => {
+    if (isListening) {
+      recognitionRef.current?.stop()
+      setIsListening(false)
+      return
+    }
+    const SpeechRecognition = (window as SpeechWindow).SpeechRecognition || (window as SpeechWindow).webkitSpeechRecognition
+    if (!SpeechRecognition) {
+      setVoiceError('Voice input works in supported browsers such as Chrome or Edge.')
+      return
+    }
+    setVoiceError('')
+    const recognition = new SpeechRecognition()
+    recognition.lang = language === 'english' ? 'en-IN' : language === 'auto' ? 'en-IN' : 'hi-IN'
+    recognition.onresult = event => {
+      const latest = event.results[event.results.length - 1]
+      if (latest?.[0]?.transcript) setInput(current => `${current}${current ? ' ' : ''}${latest[0].transcript}`)
+    }
+    recognition.onerror = event => {
+      setVoiceError(event.error === 'not-allowed' ? 'Allow microphone access in your browser to use voice input.' : 'I could not hear that clearly. Please try again.')
+      setIsListening(false)
+    }
+    recognition.onend = () => setIsListening(false)
+    recognitionRef.current = recognition
+    try {
+      recognition.start()
+      setIsListening(true)
+    } catch {
+      setVoiceError('Microphone is busy. Please try again in a moment.')
+      setIsListening(false)
+    }
+  }
 
   const handleSend = async (textToSend: string) => {
     const q = textToSend.trim()
@@ -62,6 +126,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
       if (!response.ok || !data.answer) throw new Error([data.error || 'Could not get an AI response.', data.detail ? `Diagnostic: ${data.detail}` : ''].filter(Boolean).join(' '))
       const botTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       setMessages(prev => [...prev, { role: 'bot', text: data.answer!, time: botTime }])
+      if (voiceReplies) speak(data.answer!)
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Something went wrong.'
       setApiError(message)
@@ -140,7 +205,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
       </div>}
       </section>
 
-      <section className={`rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-white/85 to-cyan-50/90 shadow-sm backdrop-blur-sm ${embedded ? 'p-3' : 'p-4 sm:p-5'}`}>
+      <section className={`assistant-language rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-white/85 to-cyan-50/90 shadow-sm backdrop-blur-sm ${embedded ? 'p-3' : 'p-4 sm:p-5'}`}>
         <div className="flex items-center gap-2 text-sm font-bold text-navy-900"><Languages size={18} className="text-royal" /> Choose your language</div>
         {!embedded && <p className="mt-1 text-xs text-slate-600">Auto-detect is best if you mix Hindi and English. Marwari support is conversational; for complex official terms, I can explain in Hinglish too.</p>}
         <div className="mt-3 flex flex-wrap gap-2">
@@ -151,7 +216,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
       </section>
 
       {/* Suggested Questions Pill Row */}
-      <div className={`space-y-1.5 ${embedded ? 'hidden sm:block' : ''}`}>
+      <div className={`assistant-topics space-y-1.5 ${embedded ? 'hidden sm:block' : ''}`}>
         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
           <HelpCircle size={13} className="text-royal" /> Suggested Topics
         </span>
@@ -171,16 +236,23 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
 
       {/* Main Conversation Window */}
       <div
+        data-assistant-chat
         className={`rounded-2xl border border-slate-200/90 bg-white/90 shadow-card flex flex-col max-h-[580px] backdrop-blur-sm ${embedded ? 'min-h-[320px] sm:min-h-[380px]' : 'min-h-[440px]'}`}
         aria-live="polite"
       >
+        <div className="assistant-voicebar flex items-center justify-between gap-3 px-4 pt-3 sm:px-6">
+          <span className="text-[11px] font-semibold text-slate-500">{isListening ? 'Listening… speak your question' : 'Talk or type — I’ll help you through it'}</span>
+          <button type="button" className={`voice-reply-toggle ${voiceReplies ? 'is-active' : ''}`} aria-pressed={voiceReplies} onClick={() => { setVoiceReplies(value => !value); setVoiceError('') }}>
+            {voiceReplies ? <Volume2 size={14} /> : <VolumeX size={14} />} {voiceReplies ? 'Voice replies on' : 'Voice replies'}
+          </button>
+        </div>
         {/* Messages Stream */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
           {messages.map((m, idx) => (
             <div
               key={idx}
-              className={`flex items-start gap-3 ${
-                m.role === 'user' ? 'flex-row-reverse' : 'flex-row'
+              className={`assistant-message flex items-start gap-3 ${
+                m.role === 'user' ? 'assistant-message--user flex-row-reverse' : 'assistant-message--bot flex-row'
               }`}
             >
               {/* Avatar */}
@@ -207,7 +279,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
                     {m.text}
                   </p>
                 ) : (
-                  formatBotMessage(m.text)
+                  <>{formatBotMessage(m.text)}<button type="button" className="message-speak" onClick={() => speak(m.text)} aria-label="Read this reply aloud"><Volume2 size={13} /><span>Listen</span></button></>
                 )}
                 <span
                   className={`block text-[10px] mt-1.5 ${
@@ -243,7 +315,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
               e.preventDefault()
               handleSend(input)
             }}
-            className="flex items-center gap-2"
+            className="assistant-composer flex items-center gap-2"
           >
             <input
               type="text"
@@ -254,6 +326,9 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
               aria-label="Your admission question"
               disabled={isTyping}
             />
+            <button type="button" className={`voice-mic ${isListening ? 'is-listening' : ''}`} onClick={toggleListening} aria-label={isListening ? 'Stop voice input' : 'Ask with your voice'} aria-pressed={isListening}>
+              {isListening ? <MicOff size={17} /> : <Mic size={17} />}
+            </button>
             <button
               type="submit"
               disabled={!input.trim() || isTyping}
@@ -263,6 +338,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
               <Send size={16} />
             </button>
           </form>
+          {voiceError && <p className="voice-hint" role="status">{voiceError}</p>}
         </div>
       </div>
     </div>
