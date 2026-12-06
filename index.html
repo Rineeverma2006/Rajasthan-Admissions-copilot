@@ -9,9 +9,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="/images/campus-fallback.svg" />
+    <script>
+      try {
+        const theme = localStorage.getItem('rac-theme') === 'dark' ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      } catch { /* Keep the default light palette if storage is unavailable. */ }
+    </script>
   </head>
   <body class="bg-slate-50 text-slate-800 antialiased selection:bg-royal/20 selection:text-royal">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
+

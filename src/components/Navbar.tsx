@@ -11,10 +11,14 @@ import {
   Search,
   MessageSquare,
   Home,
+  Moon,
+  Sun,
 } from 'lucide-react'
 import { useSaved, useCompare } from '../lib/store'
 
-export default function Navbar() {
+interface NavbarProps { theme: 'light' | 'dark'; onToggleTheme: () => void }
+
+export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { saved } = useSaved()
   const { compared } = useCompare()
@@ -86,6 +90,10 @@ export default function Navbar() {
 
         {/* Right Action Icons (Saved & Profile) */}
         <div className="hidden sm:flex items-center gap-2">
+          <button type="button" onClick={onToggleTheme} className="theme-toggle" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
           <Link
             to="/dashboard"
             className={`relative flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
@@ -116,6 +124,9 @@ export default function Navbar() {
 
         {/* Mobile Menu Button */}
         <div className="flex items-center gap-2 md:hidden">
+          <button type="button" onClick={onToggleTheme} className="theme-toggle theme-toggle--icon" aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`} title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           <Link
             to="/dashboard"
             className="relative grid h-9 w-9 place-items-center rounded-lg border border-white/15 bg-white/5 text-blue-100/80 hover:bg-white/10"
@@ -188,3 +199,4 @@ export default function Navbar() {
     </header>
   )
 }
+

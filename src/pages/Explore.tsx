@@ -74,7 +74,7 @@ export default function Explore() {
   return (
     <div className="space-y-8 pb-12">
       {/* Page Header */}
-      <div className="page-hero">
+      <div className="page-hero" data-motion="up">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative z-10">
             <span className="tag mb-2">Rajasthan Technical Catalog</span>
@@ -96,10 +96,10 @@ export default function Explore() {
         </div>
       </div>
 
-      <div role="note" className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950"><strong>Demo dataset notice:</strong> College cards and displayed fee/rank figures are illustrative UI data, not verified current REAP records. Confirm each institution’s admission route and current details from official sources before relying on them.</div>
+      <div role="note" data-motion="right" className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950"><strong>Demo dataset notice:</strong> College cards and displayed fee/rank figures are illustrative UI data, not verified current REAP records. Confirm each institution’s admission route and current details from official sources before relying on them.</div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-2xl border border-blue-100/90 bg-white/90 p-5 shadow-card backdrop-blur-xl space-y-4">
+      <div className="rounded-2xl border border-blue-100/90 bg-white/90 p-5 shadow-card backdrop-blur-xl space-y-4" data-motion="left">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
             <Filter size={14} className="text-royal" />
@@ -269,7 +269,7 @@ export default function Explore() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-motion="grid">
           {filteredList.map(college => (
             <CollegeCard
               key={college.id}

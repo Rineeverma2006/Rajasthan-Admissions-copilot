@@ -172,7 +172,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
 
   return (
     <div className={`${embedded ? 'w-full space-y-3 assistant-ui--embedded' : 'max-w-5xl mx-auto space-y-5 pb-12 assistant-ui'}`}>
-      <section className={embedded ? 'space-y-3' : 'page-hero space-y-3'}>
+      <section data-motion={!embedded ? 'up' : undefined} className={embedded ? 'space-y-3' : 'page-hero space-y-3'}>
       <div className="text-center">
         <AssistantOrb compact={embedded} />
         <p className={`font-semibold text-royal-700 ${embedded ? 'text-xs' : 'text-sm'}`}>Hi, I’m your REAP Admission Copilot</p>
@@ -207,7 +207,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
       </div>}
       </section>
 
-      <section className={`assistant-language rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-white/85 to-cyan-50/90 shadow-sm backdrop-blur-sm ${embedded ? 'p-3' : 'p-4 sm:p-5'}`}>
+      <section data-motion={!embedded ? 'left' : undefined} className={`assistant-language rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-white/85 to-cyan-50/90 shadow-sm backdrop-blur-sm ${embedded ? 'p-3' : 'p-4 sm:p-5'}`}>
         <div className="flex items-center gap-2 text-sm font-bold text-navy-900"><Languages size={18} className="text-royal" /> Choose your language</div>
         {!embedded && <p className="mt-1 text-xs text-slate-600">Auto-detect is best if you mix Hindi and English. Marwari support is conversational; for complex official terms, I can explain in Hinglish too.</p>}
         <div className="mt-3 flex flex-wrap gap-2">
@@ -218,7 +218,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
       </section>
 
       {/* Suggested Questions Pill Row */}
-      <div className={`assistant-topics space-y-1.5 ${embedded ? 'hidden sm:block' : ''}`}>
+      <div data-motion={!embedded ? 'right' : undefined} className={`assistant-topics space-y-1.5 ${embedded ? 'hidden sm:block' : ''}`}>
         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
           <HelpCircle size={13} className="text-royal" /> Suggested Topics
         </span>
@@ -239,6 +239,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
       {/* Main Conversation Window */}
       <div
         data-assistant-chat
+        data-motion={!embedded ? 'zoom' : undefined}
         className={`rounded-2xl border border-slate-200/90 bg-white/90 shadow-card flex flex-col max-h-[580px] backdrop-blur-sm ${embedded ? 'min-h-[320px] sm:min-h-[380px]' : 'min-h-[440px]'}`}
         aria-live="polite"
       >
@@ -346,3 +347,4 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
     </div>
   )
 }
+

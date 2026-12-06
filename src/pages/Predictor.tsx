@@ -97,7 +97,7 @@ export default function Predictor() {
   return (
     <div className="space-y-8 pb-12">
       {/* Header */}
-      <div className="page-hero">
+      <div className="page-hero" data-motion="up">
         <span className="tag mb-2">Rank-Aware Decision Engine</span>
         <h1 className="font-heading text-3xl font-extrabold text-navy-900 tracking-tight">
           Rajasthan College Predictor
@@ -111,7 +111,7 @@ export default function Predictor() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Form & Preferences */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card" data-motion="left">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <div className="grid h-8 w-8 place-items-center rounded-lg bg-royal-50 text-royal">
@@ -287,7 +287,7 @@ export default function Predictor() {
           </div>
 
           {/* Logic Explanation Box */}
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-xs text-slate-600 space-y-2.5">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-xs text-slate-600 space-y-2.5" data-motion="zoom">
             <div className="flex items-center gap-2 font-bold text-navy-900">
               <Info size={15} className="text-royal" />
               <span>How Fits Are Categorized</span>
@@ -319,7 +319,7 @@ export default function Predictor() {
         </div>
 
         {/* Right Column: Recommendations or Onboarding State */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className="lg:col-span-7 space-y-5" data-motion="right">
           {liveError ? (
             <div role="alert" className="rounded-2xl border border-blue-200 bg-blue-50 p-6 shadow-card">
               <h3 className="font-heading text-lg font-bold text-blue-950">Live prediction unavailable</h3>
@@ -441,7 +441,7 @@ export default function Predictor() {
               )}
 
               {/* Recommendation Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5" data-motion="grid">
                 {res.map(r => (
                   <CollegeCard
                     key={r.college.id}

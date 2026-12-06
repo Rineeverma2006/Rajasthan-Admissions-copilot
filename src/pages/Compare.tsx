@@ -44,7 +44,7 @@ export default function Compare() {
   return (
     <div className="space-y-8 pb-12">
       {/* Header */}
-      <div className="page-hero">
+      <div className="page-hero" data-motion="up">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="tag mb-2">Side-by-Side Evaluation</span>
@@ -82,7 +82,7 @@ export default function Compare() {
       </div>
 
       {/* College Selector Bar */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card space-y-3">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card space-y-3" data-motion="left">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <div className="grid h-8 w-8 place-items-center rounded-lg bg-royal-50 text-royal">
@@ -151,7 +151,7 @@ export default function Compare() {
       {/* Comparison View */}
       {comparedColleges.length === 0 ? (
         /* Empty State with Presets */
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12 text-center shadow-card max-w-xl mx-auto space-y-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12 text-center shadow-card max-w-xl mx-auto space-y-4" data-motion="zoom">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-royal-50 text-royal">
             <GitCompare size={32} />
           </div>
@@ -193,7 +193,7 @@ export default function Compare() {
         </div>
       ) : (
         /* Clean Responsive Comparison Table */
-        <div className="rounded-2xl border border-slate-200/90 bg-white shadow-card overflow-hidden">
+        <div className="rounded-2xl border border-slate-200/90 bg-white shadow-card overflow-hidden" data-motion="right">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] border-collapse text-left text-sm">
               <thead>
@@ -400,3 +400,4 @@ export default function Compare() {
     </div>
   )
 }
+
