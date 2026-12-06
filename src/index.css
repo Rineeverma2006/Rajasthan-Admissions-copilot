@@ -871,6 +871,12 @@ h1, h2, h3, h4, h5, h6 { font-family: 'DM Sans', Inter, Arial, sans-serif; }
 .story-assistant .assistant-composer .voice-mic.is-listening { background: #432b3c; color: #ff9aaf; }
 .story-assistant .voice-hint { color: #ffb9c5; }
 .story-chat-frame .assistant-message--bot > div:nth-child(2) p { color: #233750; }
+.story-chat-frame .assistant-ui--embedded > section:first-child > div:first-child p { color: #b6d2ff!important; }
+.story-chat-frame .assistant-ui--embedded > section:first-child button { border-color: rgba(180,202,235,.28); background: rgba(255,255,255,.07); color: #d9e5f7; }
+.story-chat-frame .assistant-ui--embedded .assistant-language > div:first-child { color: #263c5d!important; }
+.story-chat-frame .assistant-ui--embedded .assistant-language button:not([aria-pressed="true"]) { border-color: rgba(77,109,162,.22)!important; background: rgba(255,255,255,.9)!important; color: #354b6b!important; }
+.story-chat-frame .assistant-ui--embedded .assistant-language button[aria-pressed="true"] { color: #fff!important; }
+.story-chat-frame .assistant-ui--embedded .assistant-language button:not([aria-pressed="true"]):hover { border-color: #6b8dc9!important; background: #edf3ff!important; }
 @media (prefers-reduced-motion: reduce) {
   .page-enter, .story-hero h1 span, .story-hero h1 em, .story-reveal.is-visible h2 { animation: none!important; }
   .voice-mic.is-listening { animation: none; box-shadow: 0 0 0 4px rgba(209,79,103,.12); }
