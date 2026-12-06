@@ -1,4 +1,4 @@
-import { Route, Routes, Link } from 'react-router-dom'
+import { Route, Routes, Link, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Landing from './pages/Landing'
@@ -9,13 +9,15 @@ import Assistant from './pages/Assistant'
 import Compare from './pages/Compare'
 
 export default function App() {
+  const isHome = useLocation().pathname === '/'
+
   return (
-    <div className="flex min-h-screen flex-col bg-transparent font-sans text-slate-700 antialiased">
+    <div className={`app-shell flex min-h-screen flex-col bg-transparent font-sans text-slate-700 antialiased ${isHome ? 'app-shell--home' : ''}`}>
       {/* Top Premium Navigation Bar */}
       <Navbar />
 
       {/* Main Content Area */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+      <main className="app-main mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/explore" element={<Explore />} />

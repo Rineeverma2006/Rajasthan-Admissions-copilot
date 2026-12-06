@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 import { COLLEGES, College } from '../data/colleges'
 import CollegeCard from '../components/CollegeCard'
+import CollegeImage from '../components/CollegeImage'
 import CollegeModal from '../components/CollegeModal'
 import Assistant from './Assistant'
 import AssistantOrb from '../components/AssistantOrb'
@@ -98,12 +99,15 @@ const steps = [
   },
 ]
 
+const featuredColleges = COLLEGES.slice(0, 4)
+
 export default function Landing() {
   const navigate = useNavigate()
   const [heroSearch, setHeroSearch] = useState('')
   const [selectedCollege, setSelectedCollege] = useState<College | null>(null)
   const [activeTab, setActiveTab] = useState<'All' | 'Government' | 'Deemed/Autonomous' | 'Private'>('All')
   const [activeSection, setActiveSection] = useState('intro')
+  const [activeCampusIndex, setActiveCampusIndex] = useState(0)
 
   useEffect(() => {
     const revealObserver = new IntersectionObserver(entries => {
@@ -126,9 +130,20 @@ export default function Landing() {
       if (section) sectionObserver.observe(section)
     })
 
+    const campusObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const index = Number((entry.target as HTMLElement).dataset.campusIndex)
+          if (Number.isInteger(index)) setActiveCampusIndex(index)
+        }
+      })
+    }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 })
+    document.querySelectorAll('.story-campus-scroll-stop').forEach(element => campusObserver.observe(element))
+
     return () => {
       revealObserver.disconnect()
       sectionObserver.disconnect()
+      campusObserver.disconnect()
     }
   }, [])
 
@@ -158,34 +173,26 @@ export default function Landing() {
       </nav>
 
       <section id="intro" className="story-section story-hero">
-        <div className="story-letter-grid" aria-hidden="true">
-          {letterGrid.map(({ char, highlighted, row, col }, index) => (
-            <span
-              key={`${row}-${col}`}
-              className={highlighted ? 'story-letter story-letter--lit' : 'story-letter'}
-              style={{ animationDelay: `${((row * 7 + col * 3) % 25) * 85}ms` }}
-            >
-              {char}
-            </span>
-          ))}
-        </div>
         <div className="story-hero__topline">
-          <span><i /> Rajasthan Admissions Copilot</span>
-          <span className="hidden sm:inline">A clearer way through REAP</span>
+          <span>Rajasthan <i /> REAP 2026</span>
+          <span className="hidden sm:inline">A considered guide to your next step</span>
         </div>
         <div className="story-hero__content">
-          <span className="story-kicker"><Sparkles size={14} /> YOUR AI-FIRST B.E. / B.TECH GUIDE</span>
-          <AssistantOrb />
+          <span className="story-kicker"><Sparkles size={14} /> YOUR RAJASTHAN ADMISSIONS GUIDE</span>
+          <h1><span>Rajasthan</span><em>Admissions</em></h1>
           <p className="story-hero__hello">Namaste, future engineer.</p>
-          <h1>Rajasthan admissions,<br /><em>made clearer.</em></h1>
           <p className="story-hero__description">
-            REAP guidance and college discovery, explained in English, हिन्दी, Hinglish or Marwari.
+            A clearer way through REAP. Guidance in English, हिन्दी, Hinglish and Marwari.
           </p>
           <div className="story-hero__actions">
             <a href="#assistant" className="story-button story-button--light">Ask the copilot <ArrowDown size={15} /></a>
             <a href="#tools" className="story-button story-button--outline">Explore the guide <ArrowRight size={15} /></a>
           </div>
           <span className="story-hero__scroll"><span /> SCROLL TO EXPLORE</span>
+        </div>
+        <div className="story-hero__orb" aria-label="Animated Rajasthan admission assistant">
+          <AssistantOrb />
+          <span>Ask Rinee</span>
         </div>
         <div className="story-hero__aside" aria-hidden="true"><span>01</span><span>05</span><i /></div>
       </section>
@@ -254,6 +261,35 @@ export default function Landing() {
               <p>Explore institution profiles, compare pathways and save the colleges you want to revisit.</p>
             </div>
             <Link to="/explore" className="story-button story-button--outline">View all colleges <ArrowRight size={15} /></Link>
+          </div>
+          <div className="story-campus-experience" role="region" aria-label="Featured Rajasthan campuses">
+            <div className="story-campus-stage">
+              {featuredColleges.map((college, index) => (
+                <article key={college.id} className={`story-campus-slide ${activeCampusIndex === index ? 'is-current' : ''}`} aria-hidden={activeCampusIndex !== index}>
+                  <div className="story-campus-slide__photo">
+                    <CollegeImage src={college.image} fallbackSrc={college.fallbackImage} alt={`${college.name} campus`} aspectRatio="video" />
+                  </div>
+                  <div className="story-campus-slide__shade" />
+                  <div className="story-campus-slide__content">
+                    <span>{String(index + 1).padStart(2, '0')} / {college.type} · {college.city}</span>
+                    <h3>{college.name}</h3>
+                    <p>{college.tagline}</p>
+                    <div className="story-campus-slide__branches">{college.branches.slice(0, 3).map(branch => <i key={branch}>{branch}</i>)}</div>
+                    <Link to="/explore" tabIndex={activeCampusIndex === index ? 0 : -1} className="story-campus-slide__link">Explore the campus <ArrowUpRight size={15} /></Link>
+                  </div>
+                </article>
+              ))}
+              <nav className="story-campus-index" aria-label="Choose featured campus">
+                {featuredColleges.map((college, index) => (
+                  <button key={college.id} type="button" aria-pressed={activeCampusIndex === index} onClick={() => document.getElementById(`campus-stop-${index}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+                    {String(index + 1).padStart(2, '0')}<span>{college.city}</span>
+                  </button>
+                ))}
+              </nav>
+            </div>
+            <div className="story-campus-scroll-track" aria-hidden="true">
+              {featuredColleges.map((college, index) => <div key={college.id} id={`campus-stop-${index}`} data-campus-index={index} className="story-campus-scroll-stop" style={{ top: `${index * 25}%`, height: '25%' }} />)}
+            </div>
           </div>
           <form onSubmit={handleSearchSubmit} className="story-search story-reveal">
             <Search size={18} aria-hidden="true" />

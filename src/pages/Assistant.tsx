@@ -104,7 +104,7 @@ export default function Assistant({ embedded = false }: { embedded?: boolean }) 
   }
 
   return (
-    <div className={`${embedded ? 'w-full space-y-3' : 'max-w-5xl mx-auto space-y-5 pb-12'}`}>
+    <div className={`${embedded ? 'w-full space-y-3 assistant-ui--embedded' : 'max-w-5xl mx-auto space-y-5 pb-12 assistant-ui'}`}>
       <section className={embedded ? 'space-y-3' : 'page-hero space-y-3'}>
       <div className="text-center">
         <AssistantOrb compact={embedded} />

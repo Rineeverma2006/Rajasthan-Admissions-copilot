@@ -3,7 +3,7 @@ import { Compass, ExternalLink, ShieldCheck } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-blue-200/10 bg-navy-950 text-blue-100/70">
+    <footer className="editorial-footer border-t border-blue-200/10 bg-navy-950 text-blue-100/70">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Brand Col */}
