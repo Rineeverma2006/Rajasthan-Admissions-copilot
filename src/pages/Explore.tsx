@@ -11,6 +11,7 @@ export default function Explore() {
 
   const [q, setQ] = useState(initialQ)
   const [branch, setBranch] = useState('')
+  const [city, setCity] = useState('')
   const [type, setType] = useState('')
   const [maxFee, setMaxFee] = useState(500000)
   const [sort, setSort] = useState<'name' | 'fee-asc' | 'fee-desc' | 'cutoff'>('name')
@@ -18,11 +19,11 @@ export default function Explore() {
 
   // Keep state synchronized with URL query parameter
   useEffect(() => {
-    const query = searchParams.get('q')
-    if (query !== null && query !== q) {
+    const query = searchParams.get('q') || ''
+    if (query !== q) {
       setQ(query)
     }
-  }, [searchParams])
+  }, [searchParams, q])
 
   const branches = useMemo(
     () => [...new Set(COLLEGES.flatMap(c => c.branches))].sort(),
@@ -45,23 +46,25 @@ export default function Explore() {
         c.type.toLowerCase().includes(query)
 
       const matchesBranch = !branch || c.branches.includes(branch)
+      const matchesCity = !city || c.city === city
       const matchesType = !type || c.type === type
       const matchesFee = c.feeSample <= maxFee
 
-      return matchesQuery && matchesBranch && matchesType && matchesFee
+      return matchesQuery && matchesBranch && matchesCity && matchesType && matchesFee
     }).sort((a, b) => {
       if (sort === 'fee-asc') return a.feeSample - b.feeSample
       if (sort === 'fee-desc') return b.feeSample - a.feeSample
       if (sort === 'cutoff') return a.cutoffSample - b.cutoffSample
       return a.name.localeCompare(b.name)
     })
-  }, [q, branch, type, maxFee, sort])
+  }, [q, branch, city, type, maxFee, sort])
 
-  const hasActiveFilters = q || branch || type || maxFee < 500000 || sort !== 'name'
+  const hasActiveFilters = q || branch || city || type || maxFee < 500000 || sort !== 'name'
 
   const clearFilters = () => {
     setQ('')
     setBranch('')
+    setCity('')
     setType('')
     setMaxFee(500000)
     setSort('name')
@@ -114,7 +117,7 @@ export default function Explore() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {/* Search Input */}
           <div className="relative">
             <Search size={16} className="absolute left-3.5 top-3 text-slate-400 pointer-events-none" />
@@ -149,6 +152,14 @@ export default function Explore() {
                   {b}
                 </option>
               ))}
+            </select>
+          </div>
+
+          {/* City Filter */}
+          <div>
+            <select className="inp" aria-label="College city" value={city} onChange={e => setCity(e.target.value)}>
+              <option value="">All Cities</option>
+              {cities.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
 
@@ -213,6 +224,11 @@ export default function Explore() {
                 Branch: {branch}
               </span>
             )}
+            {city && (
+              <span className="rounded-md bg-royal-50 border border-royal-200 px-2.5 py-0.5 text-royal-700 font-medium">
+                City: {city}
+              </span>
+            )}
             {type && (
               <span className="rounded-md bg-royal-50 border border-royal-200 px-2.5 py-0.5 text-royal-700 font-medium">
                 Type: {type}
@@ -272,3 +288,4 @@ export default function Explore() {
     </div>
   )
 }
+

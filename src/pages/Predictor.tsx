@@ -23,6 +23,7 @@ export default function Predictor() {
   const [liveResults, setLiveResults] = useState<LivePrediction | null>(null)
   const [liveError, setLiveError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [resultMode, setResultMode] = useState<'live' | 'sample' | null>(null)
   const [selectedCollege, setSelectedCollege] = useState<College | null>(null)
 
   const submit = async (e: React.FormEvent) => {
@@ -48,6 +49,7 @@ export default function Predictor() {
       const data = await response.json() as LivePrediction & { error?: string }
       if (!response.ok) throw new Error(data.error || 'Unable to retrieve live database results.')
       setLiveResults(data)
+      setResultMode('live')
     } catch (error) {
       setLiveError(error instanceof Error ? error.message : 'Prediction request failed.')
     } finally {
@@ -55,11 +57,27 @@ export default function Predictor() {
     }
   }
 
+  const previewSample = () => {
+    const rank = Number(f.rank)
+    if (!f.rank || !Number.isInteger(rank) || rank < 1) {
+      setErr('Please enter a valid entrance rank (whole number of 1 or greater).')
+      setRes(null)
+      setLiveResults(null)
+      return
+    }
+    setErr('')
+    setLiveError('')
+    setLiveResults(null)
+    setRes(recommend({ rank, branch: f.branch, city: f.city, budget: Number(f.budget) }))
+    setResultMode('sample')
+  }
+
   const handlePreset = (presetRank: string, branch: string, budget: string) => {
     setF({ rank: presetRank, branch, category: 'GEN', city: '', budget })
     setErr('')
     setRes(null)
     setLiveResults(null)
+    setResultMode(null)
     setLiveError('')
   }
 
@@ -68,6 +86,7 @@ export default function Predictor() {
     setErr('')
     setRes(null)
     setLiveResults(null)
+    setResultMode(null)
     setLiveError('')
   }
 
@@ -226,6 +245,13 @@ export default function Predictor() {
                   <Sparkles size={16} />
                   {loading ? 'Checking historical cutoff database…' : 'Find My College Recommendations'}
                 </button>
+                <button
+                  type="button"
+                  onClick={previewSample}
+                  className="mt-2 w-full rounded-xl border border-royal/30 bg-white py-2.5 text-sm font-semibold text-royal transition-colors hover:bg-royal-50"
+                >
+                  Preview with illustrative sample data
+                </button>
               </div>
             </form>
 
@@ -287,7 +313,7 @@ export default function Predictor() {
               </li>
             </ul>
             <div className="pt-2 border-t border-slate-200/60 text-[11px] text-slate-500">
-              <strong>Illustrative benchmark notice:</strong> Only verified records stored in the live database can produce results. The current database has no cutoff records. Sample/demo data is not used as a substitute.
+              <strong>Data notice:</strong> Live results use available historical REAP records. The separate sample preview uses illustrative demo figures only; it is not an admissions prediction.
             </div>
           </div>
         </div>
@@ -381,8 +407,8 @@ export default function Predictor() {
               {/* Summary Bar */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-heading text-base font-bold text-navy-900">
-                    Recommended Colleges ({res.length})
+                    <h3 className="font-heading text-base font-bold text-navy-900">
+                    {resultMode === 'sample' ? 'Illustrative Sample Matches' : 'Recommended Colleges'} ({res.length})
                   </h3>
                   <p className="text-xs text-slate-500">
                     For Rank {Number(f.rank).toLocaleString()} • {f.branch || 'All Branches'}
@@ -407,6 +433,12 @@ export default function Predictor() {
                   )}
                 </div>
               </div>
+
+              {resultMode === 'sample' && (
+                <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-950">
+                  Sample preview only: ranks and fees below are illustrative demo values, not verified REAP cutoffs or current admission guidance. Use the live historical search for sourced records.
+                </div>
+              )}
 
               {/* Recommendation Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -433,3 +465,4 @@ export default function Predictor() {
     </div>
   )
 }
+
