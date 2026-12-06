@@ -44,7 +44,7 @@ export default function Compare() {
   return (
     <div className="space-y-8 pb-12">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-5">
+      <div className="page-hero">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="tag mb-2">Side-by-Side Evaluation</span>
@@ -64,7 +64,7 @@ export default function Compare() {
                 className="btn-s text-xs py-2 px-3"
                 title="Load your bookmarked colleges"
               >
-                <Bookmark size={13} className="text-gold-600" />
+                <Bookmark size={13} className="text-royal-600" />
                 Compare Saved ({saved.length})
               </button>
             )}
@@ -227,7 +227,7 @@ export default function Compare() {
                             {c.name}
                           </h4>
                           <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                            <MapPin size={11} className="text-gold-500" /> {c.city}, Rajasthan
+                            <MapPin size={11} className="text-royal-500" /> {c.city}, Rajasthan
                           </span>
                         </div>
                       </div>
@@ -309,7 +309,7 @@ export default function Compare() {
                   {comparedColleges.map(c => (
                     <td key={c.id} className="p-4">
                       {c.nirfRank ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-gold-800 bg-gold-50 border border-gold-200 px-2 py-0.5 rounded-md">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-royal-800 bg-royal-50 border border-royal-200 px-2 py-0.5 rounded-md">
                           <Award size={12} /> {c.nirfRank}
                         </span>
                       ) : (
@@ -377,10 +377,10 @@ export default function Compare() {
                         type="button"
                         onClick={() => toggleSaved(c.id)}
                         className={`btn-s w-full text-xs py-2 ${
-                          isSaved(c.id) ? 'bg-gold-50 border-gold-300 text-gold-900' : ''
+                          isSaved(c.id) ? 'bg-royal-50 border-royal-300 text-royal-900' : ''
                         }`}
                       >
-                        <Bookmark size={13} className={isSaved(c.id) ? 'fill-gold-600 text-gold-600' : ''} />
+                        <Bookmark size={13} className={isSaved(c.id) ? 'fill-royal-600 text-royal-600' : ''} />
                         {isSaved(c.id) ? 'Saved' : 'Save'}
                       </button>
                     </td>

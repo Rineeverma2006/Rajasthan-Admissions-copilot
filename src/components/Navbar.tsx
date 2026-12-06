@@ -31,7 +31,7 @@ export default function Navbar() {
   const closeMobile = () => setMobileOpen(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/92 backdrop-blur-md shadow-2xs">
+    <header className="sticky top-0 z-40 border-b border-blue-200/10 bg-navy-950/95 text-white shadow-[0_8px_32px_rgba(3,12,27,0.2)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         {/* Brand / Logo */}
         <Link
@@ -40,20 +40,20 @@ export default function Navbar() {
           className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal rounded-lg"
           aria-label="Rajasthan Admission Copilot Home"
         >
-          <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-navy-900 text-gold-400 shadow-md transition-transform duration-200 group-hover:scale-105">
+          <div className="relative grid h-10 w-10 place-items-center rounded-xl bg-navy-900 text-royal-400 shadow-md transition-transform duration-200 group-hover:scale-105">
             <Compass size={22} className="stroke-[2.2]" />
-            <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-gold-500 border-2 border-white" />
+            <span className="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-royal-500 border-2 border-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-heading text-lg font-bold tracking-tight text-navy-900 group-hover:text-royal transition-colors">
+              <span className="font-heading text-lg font-bold tracking-tight text-white group-hover:text-blue-200 transition-colors">
                 Rajasthan Admission Copilot
               </span>
-              <span className="hidden sm:inline-flex rounded-full bg-gold-50 border border-gold-200 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-800">
+              <span className="hidden sm:inline-flex rounded-full bg-royal-50 border border-royal-200 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-royal-800">
                 REAP 2026
               </span>
             </div>
-            <p className="hidden xs:block text-[11px] font-medium text-slate-500">
+            <p className="hidden xs:block text-[11px] font-medium text-blue-100/55">
               Technical Admissions & Counseling Guidance
             </p>
           </div>
@@ -68,8 +68,8 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `relative flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all ${
                   isActive
-                    ? 'bg-royal-50 text-royal-700 font-semibold'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-navy-900'
+                    ? 'bg-royal-500/20 text-blue-100 font-semibold'
+                    : 'text-blue-100/65 hover:bg-white/10 hover:text-white'
                 }`
               }
             >
@@ -91,14 +91,14 @@ export default function Navbar() {
             className={`relative flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all ${
               location.pathname === '/dashboard'
                 ? 'border-royal bg-royal-50 text-royal-700'
-                : 'border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                : 'border-white/15 text-blue-100/75 hover:border-blue-200/45 hover:bg-white/10'
             }`}
             title="Saved Colleges & Checklist"
           >
-            <Bookmark size={14} className={saved.length > 0 ? 'fill-gold-500 text-gold-500' : ''} />
+            <Bookmark size={14} className={saved.length > 0 ? 'fill-royal-500 text-royal-500' : ''} />
             <span>Saved</span>
             {saved.length > 0 && (
-              <span className="rounded-full bg-gold-100 px-1.5 py-0.2 text-[10px] font-bold text-gold-800">
+              <span className="rounded-full bg-royal-100 px-1.5 py-0.2 text-[10px] font-bold text-royal-800">
                 {saved.length}
               </span>
             )}
@@ -106,7 +106,7 @@ export default function Navbar() {
 
           <Link
             to="/dashboard"
-            className="grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-slate-100 text-slate-700 hover:border-royal hover:bg-royal-50 hover:text-royal transition-all"
+            className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/5 text-blue-100/75 hover:border-blue-300/60 hover:bg-royal-500/15 hover:text-white transition-all"
             title="Student Profile / Dashboard"
             aria-label="Student Profile"
           >
@@ -118,12 +118,12 @@ export default function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <Link
             to="/dashboard"
-            className="relative grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+            className="relative grid h-9 w-9 place-items-center rounded-lg border border-white/15 bg-white/5 text-blue-100/80 hover:bg-white/10"
             aria-label="Saved Colleges"
           >
-            <Bookmark size={16} className={saved.length > 0 ? 'fill-gold-500 text-gold-500' : ''} />
+            <Bookmark size={16} className={saved.length > 0 ? 'fill-royal-500 text-royal-500' : ''} />
             {saved.length > 0 && (
-              <span className="absolute -top-1 -right-1 grid h-4 w-4 place-items-center rounded-full bg-gold-500 text-[10px] font-bold text-white">
+              <span className="absolute -top-1 -right-1 grid h-4 w-4 place-items-center rounded-full bg-royal-500 text-[10px] font-bold text-white">
                 {saved.length}
               </span>
             )}
@@ -134,7 +134,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen(prev => !prev)}
             aria-expanded={mobileOpen}
             aria-label="Toggle navigation menu"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-navy-900"
+            className="grid h-9 w-9 place-items-center rounded-lg border border-white/15 bg-white/5 text-blue-100/80 hover:bg-white/10 hover:text-white"
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -143,7 +143,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 pt-3 pb-5 md:hidden animate-in slide-in-from-top-2 duration-200 shadow-xl">
+        <div className="border-t border-white/10 bg-navy-950 px-4 pt-3 pb-5 md:hidden animate-in slide-in-from-top-2 duration-200 shadow-xl">
           <nav className="flex flex-col gap-1">
             {navLinks.map(({ to, label, icon: Icon, badge }) => (
               <NavLink
@@ -154,7 +154,7 @@ export default function Navbar() {
                   `flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium ${
                     isActive
                       ? 'bg-royal text-white font-semibold'
-                      : 'text-slate-700 hover:bg-slate-100'
+                      : 'text-blue-100/75 hover:bg-white/10'
                   }`
                 }
               >
@@ -163,17 +163,17 @@ export default function Navbar() {
                   <span>{label}</span>
                 </div>
                 {badge !== undefined && (
-                  <span className="rounded-full bg-gold-500 px-2 py-0.5 text-xs font-bold text-white">
+                  <span className="rounded-full bg-royal-500 px-2 py-0.5 text-xs font-bold text-white">
                     {badge}
                   </span>
                 )}
               </NavLink>
             ))}
-            <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between">
               <Link
                 to="/dashboard"
                 onClick={closeMobile}
-                className="flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-royal"
+                className="flex items-center gap-2 text-sm font-semibold text-blue-100/75 hover:text-white"
               >
                 <User size={16} />
                 <span>Student Dashboard & Saved</span>
@@ -188,4 +188,3 @@ export default function Navbar() {
     </header>
   )
 }
-

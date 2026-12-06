@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Send, Bot, User, Sparkles, RotateCcw, HelpCircle, BookOpen, ShieldAlert, Languages } from 'lucide-react'
 import { SUGGESTED } from '../lib/chat'
+import AssistantOrb from '../components/AssistantOrb'
 
 interface Message {
   role: 'user' | 'bot'
@@ -18,7 +19,7 @@ const LANGUAGES: { id: ChatLanguage; label: string; helper: string }[] = [
   { id: 'marwari', label: 'मारवाड़ी', helper: 'Marwari / Rajasthani' },
 ]
 
-export default function Assistant() {
+export default function Assistant({ embedded = false }: { embedded?: boolean }) {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'bot',
@@ -103,17 +104,22 @@ export default function Assistant() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5 pb-12">
+    <div className={`${embedded ? 'w-full space-y-3' : 'max-w-5xl mx-auto space-y-5 pb-12'}`}>
+      <section className={embedded ? 'space-y-3' : 'page-hero space-y-3'}>
+      <div className="text-center">
+        <AssistantOrb compact={embedded} />
+        <p className={`font-semibold text-royal-700 ${embedded ? 'text-xs' : 'text-sm'}`}>Hi, I’m your REAP Admission Copilot</p>
+      </div>
       {/* Header */}
-      <div className="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className={`${embedded ? 'flex items-center justify-between gap-2 border-b border-slate-200/80 pb-2' : 'border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-3'}`}>
         <div>
-          <span className="tag mb-1.5"><Sparkles size={12} /> REAP B.E./B.Tech • Multilingual AI</span>
-          <h1 className="font-heading text-3xl font-extrabold text-navy-900 tracking-tight">
+          {!embedded && <span className="tag mb-1.5"><Sparkles size={12} /> REAP B.E./B.Tech • Multilingual AI</span>}
+          <h1 className={`font-heading font-extrabold text-navy-900 tracking-tight ${embedded ? 'text-lg sm:text-xl' : 'text-3xl'}`}>
             AI Admission Assistant
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600">
+          {!embedded && <p className="text-xs sm:text-sm text-slate-600">
             Ask naturally in English, Hindi, Hinglish or Marwari. Focused only on Rajasthan B.E./B.Tech admissions.
-          </p>
+          </p>}
         </div>
         <button
           type="button"
@@ -126,16 +132,17 @@ export default function Assistant() {
       </div>
 
       {/* Advisory Notice */}
-      <div className="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 text-xs text-amber-900 flex items-start gap-2.5">
-        <ShieldAlert size={16} className="text-amber-700 shrink-0 mt-0.5" />
+      {!embedded && <div className="rounded-xl bg-blue-50/70 border border-blue-200/80 p-3 text-xs text-blue-900 flex items-start gap-2.5">
+        <ShieldAlert size={16} className="text-blue-700 shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <strong>Guidance Notice:</strong> This assistant focuses only on Rajasthan B.E./B.Tech admissions via REAP. It uses published knowledge-base records when available; verify deadlines, seat matrix, fees and eligibility on the official REAP portal.
         </p>
-      </div>
+      </div>}
+      </section>
 
-      <section className="rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-white/85 to-cyan-50/90 p-4 shadow-sm backdrop-blur-sm sm:p-5">
+      <section className={`rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/90 via-white/85 to-cyan-50/90 shadow-sm backdrop-blur-sm ${embedded ? 'p-3' : 'p-4 sm:p-5'}`}>
         <div className="flex items-center gap-2 text-sm font-bold text-navy-900"><Languages size={18} className="text-royal" /> Choose your language</div>
-        <p className="mt-1 text-xs text-slate-600">Auto-detect is best if you mix Hindi and English. Marwari support is conversational; for complex official terms, I can explain in Hinglish too.</p>
+        {!embedded && <p className="mt-1 text-xs text-slate-600">Auto-detect is best if you mix Hindi and English. Marwari support is conversational; for complex official terms, I can explain in Hinglish too.</p>}
         <div className="mt-3 flex flex-wrap gap-2">
           {LANGUAGES.map(option => <button key={option.id} type="button" aria-pressed={language === option.id} onClick={() => setLanguage(option.id)} className={`rounded-xl border px-3 py-2 text-left transition ${language === option.id ? 'border-royal bg-royal text-white shadow-sm' : 'border-slate-200 bg-white text-slate-700 hover:border-royal/40'}`}>
             <span className="block text-xs font-bold">{option.label}</span><span className={`mt-0.5 block text-[10px] ${language === option.id ? 'text-indigo-100' : 'text-slate-500'}`}>{option.helper}</span>
@@ -144,7 +151,7 @@ export default function Assistant() {
       </section>
 
       {/* Suggested Questions Pill Row */}
-      <div className="space-y-1.5">
+      <div className={`space-y-1.5 ${embedded ? 'hidden sm:block' : ''}`}>
         <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1">
           <HelpCircle size={13} className="text-royal" /> Suggested Topics
         </span>
@@ -164,7 +171,7 @@ export default function Assistant() {
 
       {/* Main Conversation Window */}
       <div
-        className="rounded-2xl border border-slate-200/90 bg-white/90 shadow-card flex flex-col min-h-[440px] max-h-[580px] backdrop-blur-sm"
+        className={`rounded-2xl border border-slate-200/90 bg-white/90 shadow-card flex flex-col max-h-[580px] backdrop-blur-sm ${embedded ? 'min-h-[320px] sm:min-h-[380px]' : 'min-h-[440px]'}`}
         aria-live="polite"
       >
         {/* Messages Stream */}
@@ -181,7 +188,7 @@ export default function Assistant() {
                 className={`grid h-8 w-8 place-items-center rounded-xl shrink-0 shadow-2xs ${
                   m.role === 'user'
                     ? 'bg-royal text-white'
-                    : 'bg-navy-900 text-gold-400'
+                    : 'bg-navy-900 text-royal-400'
                 }`}
               >
                 {m.role === 'user' ? <User size={15} /> : <Bot size={16} />}
@@ -216,7 +223,7 @@ export default function Assistant() {
           {/* Typing Indicator */}
           {isTyping && (
             <div className="flex items-center gap-3">
-              <div className="grid h-8 w-8 place-items-center rounded-xl bg-navy-900 text-gold-400 shrink-0">
+              <div className="grid h-8 w-8 place-items-center rounded-xl bg-navy-900 text-royal-400 shrink-0">
                 <Bot size={16} />
               </div>
               <div className="rounded-2xl rounded-tl-sm bg-slate-50 border border-slate-200 px-4 py-3 flex items-center gap-1.5 shadow-subtle">
@@ -261,4 +268,3 @@ export default function Assistant() {
     </div>
   )
 }
-

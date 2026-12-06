@@ -33,7 +33,7 @@ export default function CollegeCard({
     fit === 'Likely'
       ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
       : fit === 'Possible'
-      ? 'bg-amber-100 text-amber-800 border-amber-300'
+      ? 'bg-blue-100 text-blue-800 border-blue-300'
       : fit === 'Stretch'
       ? 'bg-rose-100 text-rose-800 border-rose-300'
       : null
@@ -51,7 +51,7 @@ export default function CollegeCard({
         />
 
         {/* Type & City Badges Overlay */}
-        <div className="absolute bottom-2 right-3 z-10"><span className="rounded-md border border-amber-200 bg-amber-100/95 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-amber-950 shadow">Demo data · verify before use</span></div>
+        <div className="absolute bottom-2 right-3 z-10"><span className="rounded-md border border-blue-200 bg-blue-100/95 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wide text-blue-950 shadow">Demo data · verify before use</span></div>
         <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 z-10">
           <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur bg-white/95 shadow-2xs ${typeBadgeColor}`}>
             <Building size={11} /> {college.type}
@@ -87,8 +87,8 @@ export default function CollegeCard({
             aria-label={`Save ${college.name}`}
             className={`grid h-8 w-8 place-items-center rounded-full backdrop-blur transition-all ${
               saved
-                ? 'bg-gold-500 text-white shadow-md'
-                : 'bg-white/90 text-slate-700 hover:bg-white hover:text-gold-600 shadow-xs'
+                ? 'bg-royal-500 text-white shadow-md'
+                : 'bg-white/90 text-slate-700 hover:bg-white hover:text-royal-600 shadow-xs'
             }`}
           >
             <Bookmark size={14} className={saved ? 'fill-white' : ''} />
@@ -97,7 +97,7 @@ export default function CollegeCard({
 
         <div className="absolute bottom-2 left-3 z-10">
           <span className="inline-flex items-center gap-1 rounded-md bg-navy-900/80 px-2 py-0.5 text-[11px] font-medium text-slate-100 backdrop-blur">
-            <MapPin size={11} className="text-gold-400" /> {college.city}, Rajasthan
+            <MapPin size={11} className="text-royal-400" /> {college.city}, Rajasthan
           </span>
         </div>
       </div>
@@ -151,7 +151,7 @@ export default function CollegeCard({
           </div>
         </div>
 
-        <p className="mt-2 rounded-lg border border-amber-100 bg-amber-50 px-2.5 py-2 text-[10px] leading-relaxed text-amber-900">Demo profile only. Fees and ranks are not verified REAP cutoffs; confirm admission route and figures with the institution and official REAP portal.</p>
+        <p className="mt-2 rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-2 text-[10px] leading-relaxed text-blue-900">Demo profile only. Fees and ranks are not verified REAP cutoffs; confirm admission route and figures with the institution and official REAP portal.</p>
 
         {/* Branch Chips */}
         <div className="mt-3 flex flex-wrap gap-1">

@@ -59,7 +59,7 @@ export default function Dashboard() {
                 <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">
                   Welcome, Candidate
                 </h1>
-                <span className="rounded-full bg-gold-400/20 border border-gold-300/30 px-2.5 py-0.5 text-[10px] font-bold uppercase text-gold-300">
+                <span className="rounded-full bg-royal-400/20 border border-royal-300/30 px-2.5 py-0.5 text-[10px] font-bold uppercase text-royal-300">
                   REAP 2026 Aspirant
                 </span>
               </div>
@@ -89,10 +89,10 @@ export default function Dashboard() {
         <div className="mt-8 pt-6 border-t border-white/10 space-y-2">
           <div className="flex items-center justify-between text-xs font-semibold">
             <span className="flex items-center gap-2 text-slate-200">
-              <GraduationCap size={16} className="text-gold-400" />
+              <GraduationCap size={16} className="text-royal-400" />
               Admission Milestone Completion
             </span>
-            <span className="text-gold-300 font-bold">{pct}% Completed ({done.length}/{TASKS.length} Steps)</span>
+            <span className="text-royal-300 font-bold">{pct}% Completed ({done.length}/{TASKS.length} Steps)</span>
           </div>
           <div
             className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden"
@@ -102,7 +102,7 @@ export default function Dashboard() {
             aria-valuemax={100}
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-gold-400 to-amber-500 transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-royal-400 to-blue-500 transition-all duration-500"
               style={{ width: `${pct}%` }}
             />
           </div>

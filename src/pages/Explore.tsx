@@ -71,9 +71,9 @@ export default function Explore() {
   return (
     <div className="space-y-8 pb-12">
       {/* Page Header */}
-      <div className="border-b border-slate-200 pb-5">
+      <div className="page-hero">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+          <div className="relative z-10">
             <span className="tag mb-2">Rajasthan Technical Catalog</span>
             <h1 className="font-heading text-3xl font-extrabold text-navy-900 tracking-tight">
               Explore Colleges in Rajasthan
@@ -82,7 +82,7 @@ export default function Explore() {
               Browse demo college profiles and use filters to explore the interface. Fee and cutoff figures are illustrative—not verified REAP data.
             </p>
           </div>
-          <div className="text-right">
+          <div className="relative z-10 rounded-2xl border border-royal-100 bg-white/80 px-5 py-3 text-left shadow-sm backdrop-blur sm:text-right">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
               Showing
             </span>
@@ -93,10 +93,10 @@ export default function Explore() {
         </div>
       </div>
 
-      <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"><strong>Demo dataset notice:</strong> College cards and displayed fee/rank figures are illustrative UI data, not verified current REAP records. Confirm each institution’s admission route and current details from official sources before relying on them.</div>
+      <div role="note" className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950"><strong>Demo dataset notice:</strong> College cards and displayed fee/rank figures are illustrative UI data, not verified current REAP records. Confirm each institution’s admission route and current details from official sources before relying on them.</div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card space-y-4">
+      <div className="rounded-2xl border border-blue-100/90 bg-white/90 p-5 shadow-card backdrop-blur-xl space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
             <Filter size={14} className="text-royal" />

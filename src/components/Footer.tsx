@@ -3,31 +3,31 @@ import { Compass, ExternalLink, ShieldCheck } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200/90 bg-white/88 text-slate-600 backdrop-blur-sm">
+    <footer className="border-t border-blue-200/10 bg-navy-950 text-blue-100/70">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-2.5">
-              <div className="grid h-9 w-9 place-items-center rounded-xl bg-navy-900 text-gold-400">
+              <div className="grid h-9 w-9 place-items-center rounded-xl bg-royal-600 text-white shadow-lg shadow-blue-950/30">
                 <Compass size={20} />
               </div>
-              <span className="font-heading text-lg font-bold text-navy-900">
+              <span className="font-heading text-lg font-bold text-white">
                 Rajasthan Admission Copilot
               </span>
             </Link>
-            <p className="max-w-md text-sm text-slate-500 leading-relaxed">
+            <p className="max-w-md text-sm text-blue-100/60 leading-relaxed">
               Your comprehensive, data-driven companion for navigating engineering and technical admissions across Rajasthan. Explore government and private universities, evaluate rank cutoffs, and compare fee structures with confidence.
             </p>
-            <div className="flex items-center gap-2 text-xs text-gold-800 bg-gold-50 border border-gold-200/80 rounded-lg p-2.5 max-w-md">
-              <ShieldCheck size={16} className="text-gold-600 shrink-0" />
-              <span>Independent student counseling tool • Built for REAP 2024 guidance</span>
+            <div className="flex items-center gap-2 text-xs text-blue-100/80 bg-white/5 border border-blue-200/15 rounded-lg p-2.5 max-w-md">
+              <ShieldCheck size={16} className="text-blue-300 shrink-0" />
+              <span>Independent student counseling tool • Student guidance for Rajasthan technical admissions</span>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-navy-900 mb-3">
+            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-blue-100 mb-3">
               Platform Links
             </h4>
             <ul className="space-y-2 text-sm">
@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Official Portals */}
           <div>
-            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-navy-900 mb-3">
+            <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-blue-100 mb-3">
               Official State Portals
             </h4>
             <ul className="space-y-2 text-sm">
@@ -115,17 +115,16 @@ export default function Footer() {
         </div>
 
         {/* Disclaimer Bar */}
-        <div className="mt-10 border-t border-slate-200 pt-6 text-xs text-slate-500 space-y-2">
+        <div className="mt-10 border-t border-blue-200/10 pt-6 text-xs text-blue-100/55 space-y-2">
           <p className="leading-relaxed">
             <strong className="text-slate-700">Statutory Notice:</strong> Rajasthan Admission Copilot is a non-governmental educational information prototype. All college rankings, sample closing cutoffs, fees, and admission criteria are demonstrative and illustrative. They do not constitute official admission confirmation or government seat allotment. For authoritative updates, seat matrix, and counselling deadlines, refer exclusively to the official REAP convening body and respective university portals.
           </p>
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-blue-200/10 text-[11px]">
             <p>© {new Date().getFullYear()} Rajasthan Admission Copilot. Designed for students aspiring for higher technical education in Rajasthan.</p>
-            <p className="text-slate-400">Jaipur • Jodhpur • Kota • Pilani • Ajmer • Bikaner</p>
+            <p className="text-blue-100/40">Jaipur • Jodhpur • Kota • Pilani • Ajmer • Bikaner</p>
           </div>
         </div>
       </div>
     </footer>
   )
 }
-
