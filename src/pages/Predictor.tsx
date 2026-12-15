@@ -23,6 +23,7 @@ export default function Predictor() {
   const [liveResults, setLiveResults] = useState<LivePrediction | null>(null)
   const [liveError, setLiveError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [resultMode, setResultMode] = useState<'live' | 'sample' | null>(null)
   const [selectedCollege, setSelectedCollege] = useState<College | null>(null)
 
   const submit = async (e: React.FormEvent) => {
@@ -48,6 +49,7 @@ export default function Predictor() {
       const data = await response.json() as LivePrediction & { error?: string }
       if (!response.ok) throw new Error(data.error || 'Unable to retrieve live database results.')
       setLiveResults(data)
+      setResultMode('live')
     } catch (error) {
       setLiveError(error instanceof Error ? error.message : 'Prediction request failed.')
     } finally {
@@ -55,11 +57,27 @@ export default function Predictor() {
     }
   }
 
+  const previewSample = () => {
+    const rank = Number(f.rank)
+    if (!f.rank || !Number.isInteger(rank) || rank < 1) {
+      setErr('Please enter a valid entrance rank (whole number of 1 or greater).')
+      setRes(null)
+      setLiveResults(null)
+      return
+    }
+    setErr('')
+    setLiveError('')
+    setLiveResults(null)
+    setRes(recommend({ rank, branch: f.branch, city: f.city, budget: Number(f.budget) }))
+    setResultMode('sample')
+  }
+
   const handlePreset = (presetRank: string, branch: string, budget: string) => {
     setF({ rank: presetRank, branch, category: 'GEN', city: '', budget })
     setErr('')
     setRes(null)
     setLiveResults(null)
+    setResultMode(null)
     setLiveError('')
   }
 
@@ -68,6 +86,7 @@ export default function Predictor() {
     setErr('')
     setRes(null)
     setLiveResults(null)
+    setResultMode(null)
     setLiveError('')
   }
 
@@ -78,7 +97,7 @@ export default function Predictor() {
   return (
     <div className="space-y-8 pb-12">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-5">
+      <div className="page-hero" data-motion="up">
         <span className="tag mb-2">Rank-Aware Decision Engine</span>
         <h1 className="font-heading text-3xl font-extrabold text-navy-900 tracking-tight">
           Rajasthan College Predictor
@@ -92,7 +111,7 @@ export default function Predictor() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Form & Preferences */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-card" data-motion="left">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <div className="grid h-8 w-8 place-items-center rounded-lg bg-royal-50 text-royal">
@@ -226,6 +245,13 @@ export default function Predictor() {
                   <Sparkles size={16} />
                   {loading ? 'Checking historical cutoff database…' : 'Find My College Recommendations'}
                 </button>
+                <button
+                  type="button"
+                  onClick={previewSample}
+                  className="mt-2 w-full rounded-xl border border-royal/30 bg-white py-2.5 text-sm font-semibold text-royal transition-colors hover:bg-royal-50"
+                >
+                  Preview with illustrative sample data
+                </button>
               </div>
             </form>
 
@@ -261,7 +287,7 @@ export default function Predictor() {
           </div>
 
           {/* Logic Explanation Box */}
-          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-xs text-slate-600 space-y-2.5">
+          <div className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-5 text-xs text-slate-600 space-y-2.5" data-motion="zoom">
             <div className="flex items-center gap-2 font-bold text-navy-900">
               <Info size={15} className="text-royal" />
               <span>How Fits Are Categorized</span>
@@ -274,7 +300,7 @@ export default function Predictor() {
                 </span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-amber-500 shrink-0" />
+                <span className="h-2 w-2 rounded-full bg-blue-500 shrink-0" />
                 <span>
                   <strong className="text-slate-800">Possible:</strong> Rank is between 85% and 115% of cutoff (Competitive).
                 </span>
@@ -287,32 +313,32 @@ export default function Predictor() {
               </li>
             </ul>
             <div className="pt-2 border-t border-slate-200/60 text-[11px] text-slate-500">
-              <strong>Illustrative benchmark notice:</strong> Only verified records stored in the live database can produce results. The current database has no cutoff records. Sample/demo data is not used as a substitute.
+              <strong>Data notice:</strong> Live results use available historical REAP records. The separate sample preview uses illustrative demo figures only; it is not an admissions prediction.
             </div>
           </div>
         </div>
 
         {/* Right Column: Recommendations or Onboarding State */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className="lg:col-span-7 space-y-5" data-motion="right">
           {liveError ? (
-            <div role="alert" className="rounded-2xl border border-amber-200 bg-amber-50 p-6 shadow-card">
-              <h3 className="font-heading text-lg font-bold text-amber-950">Live prediction unavailable</h3>
-              <p className="mt-2 text-sm text-amber-900">{liveError}</p>
-              <p className="mt-2 text-xs text-amber-800">This predictor requires the deployed database and verified historical cutoff records. It will not substitute mock cutoffs for live results.</p>
+            <div role="alert" className="rounded-2xl border border-blue-200 bg-blue-50 p-6 shadow-card">
+              <h3 className="font-heading text-lg font-bold text-blue-950">Live prediction unavailable</h3>
+              <p className="mt-2 text-sm text-blue-900">{liveError}</p>
+              <p className="mt-2 text-xs text-blue-800">This predictor requires the deployed database and verified historical cutoff records. It will not substitute mock cutoffs for live results.</p>
             </div>
           ) : liveResults !== null ? (
             <div className="space-y-4">
               <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-card">
                 <h3 className="font-heading text-lg font-bold text-navy-900">Database-backed recommendations ({liveResults.count})</h3>
                 <p className="mt-1 text-xs text-slate-500">Rank {Number(f.rank).toLocaleString()} · {f.category} · {f.branch || 'All branches'} · {liveResults.count > 0 ? `${liveResults.count} historical/database record${liveResults.count === 1 ? '' : 's'} found` : 'No matching records found'}</p>
-                <p className="mt-3 text-xs text-amber-800">{liveResults.disclaimer}</p>
+                <p className="mt-3 text-xs text-blue-800">{liveResults.disclaimer}</p>
               </div>
               {liveResults.results.length === 0 ? <div className="rounded-2xl border border-slate-200 bg-white p-8 text-sm text-slate-600">No records match these filters. Try another category, branch or city; some categories or branches may have no listed seat/cutoff in the 2019 Round 1 file.</div> : (
                 <div className="space-y-3">{liveResults.results.map((c) => (
                   <div key={c.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-card">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div><h4 className="font-heading font-bold text-navy-900">{c.college_name}</h4><p className="mt-1 text-xs text-slate-500">{c.city} · {c.branch} · {c.counselling} · {c.category ?? 'Category unavailable'} · {c.quota ?? 'Quota unavailable'} · {c.round ?? 'Round unavailable'}</p></div>
-                      <span className={`rounded-full px-3 py-1 text-xs font-bold ${c.fit === 'Likely' ? 'bg-emerald-50 text-emerald-800' : c.fit === 'Possible' ? 'bg-amber-50 text-amber-800' : c.fit === 'Historical reference' ? 'bg-sky-50 text-sky-800' : 'bg-rose-50 text-rose-800'}`}>{c.fit}</span>
+                      <span className={`rounded-full px-3 py-1 text-xs font-bold ${c.fit === 'Likely' ? 'bg-emerald-50 text-emerald-800' : c.fit === 'Possible' ? 'bg-blue-50 text-blue-800' : c.fit === 'Historical reference' ? 'bg-sky-50 text-sky-800' : 'bg-rose-50 text-rose-800'}`}>{c.fit}</span>
                     </div>
                     <div className="mt-3 grid grid-cols-2 gap-3 text-xs text-slate-600"><div>Historical cutoff rank<strong className="block mt-1 text-slate-900">{Number(c.cutoff_rank).toLocaleString()} ({c.cutoff_year})</strong></div><div>Annual fee<strong className="block mt-1 text-slate-900">{c.annual_fee == null ? 'Not available' : '₹' + Number(c.annual_fee).toLocaleString('en-IN')}</strong></div></div>
                     <p className="mt-3 text-xs leading-relaxed text-slate-600">{c.note}</p>
@@ -342,7 +368,7 @@ export default function Predictor() {
                   <p className="text-[11px] text-slate-500">Historical comparison only; it is not a guarantee of allotment.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="text-amber-700 font-bold text-xs uppercase mb-1">
+                  <div className="text-blue-700 font-bold text-xs uppercase mb-1">
                     🟡 Possible Choices
                   </div>
                   <p className="text-[11px] text-slate-500">Historical comparison only; actual allotment depends on category, quota and round.</p>
@@ -358,7 +384,7 @@ export default function Predictor() {
           ) : res.length === 0 ? (
             /* No Results Matched */
             <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12 text-center shadow-card">
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-amber-50 text-amber-600 mb-4">
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-blue-50 text-blue-600 mb-4">
                 <AlertCircle size={28} />
               </div>
               <h3 className="font-heading text-lg font-bold text-navy-900">
@@ -381,8 +407,8 @@ export default function Predictor() {
               {/* Summary Bar */}
               <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-card flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-heading text-base font-bold text-navy-900">
-                    Recommended Colleges ({res.length})
+                    <h3 className="font-heading text-base font-bold text-navy-900">
+                    {resultMode === 'sample' ? 'Illustrative Sample Matches' : 'Recommended Colleges'} ({res.length})
                   </h3>
                   <p className="text-xs text-slate-500">
                     For Rank {Number(f.rank).toLocaleString()} • {f.branch || 'All Branches'}
@@ -396,7 +422,7 @@ export default function Predictor() {
                     </span>
                   )}
                   {possibleCount > 0 && (
-                    <span className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-amber-800">
+                    <span className="rounded-full bg-blue-50 border border-blue-200 px-2.5 py-0.5 text-blue-800">
                       Possible: {possibleCount}
                     </span>
                   )}
@@ -408,8 +434,14 @@ export default function Predictor() {
                 </div>
               </div>
 
+              {resultMode === 'sample' && (
+                <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-950">
+                  Sample preview only: ranks and fees below are illustrative demo values, not verified REAP cutoffs or current admission guidance. Use the live historical search for sourced records.
+                </div>
+              )}
+
               {/* Recommendation Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5" data-motion="grid">
                 {res.map(r => (
                   <CollegeCard
                     key={r.college.id}

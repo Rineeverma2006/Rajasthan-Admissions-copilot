@@ -11,6 +11,7 @@ export default function Explore() {
 
   const [q, setQ] = useState(initialQ)
   const [branch, setBranch] = useState('')
+  const [city, setCity] = useState('')
   const [type, setType] = useState('')
   const [maxFee, setMaxFee] = useState(500000)
   const [sort, setSort] = useState<'name' | 'fee-asc' | 'fee-desc' | 'cutoff'>('name')
@@ -18,11 +19,11 @@ export default function Explore() {
 
   // Keep state synchronized with URL query parameter
   useEffect(() => {
-    const query = searchParams.get('q')
-    if (query !== null && query !== q) {
+    const query = searchParams.get('q') || ''
+    if (query !== q) {
       setQ(query)
     }
-  }, [searchParams])
+  }, [searchParams, q])
 
   const branches = useMemo(
     () => [...new Set(COLLEGES.flatMap(c => c.branches))].sort(),
@@ -45,23 +46,25 @@ export default function Explore() {
         c.type.toLowerCase().includes(query)
 
       const matchesBranch = !branch || c.branches.includes(branch)
+      const matchesCity = !city || c.city === city
       const matchesType = !type || c.type === type
       const matchesFee = c.feeSample <= maxFee
 
-      return matchesQuery && matchesBranch && matchesType && matchesFee
+      return matchesQuery && matchesBranch && matchesCity && matchesType && matchesFee
     }).sort((a, b) => {
       if (sort === 'fee-asc') return a.feeSample - b.feeSample
       if (sort === 'fee-desc') return b.feeSample - a.feeSample
       if (sort === 'cutoff') return a.cutoffSample - b.cutoffSample
       return a.name.localeCompare(b.name)
     })
-  }, [q, branch, type, maxFee, sort])
+  }, [q, branch, city, type, maxFee, sort])
 
-  const hasActiveFilters = q || branch || type || maxFee < 500000 || sort !== 'name'
+  const hasActiveFilters = q || branch || city || type || maxFee < 500000 || sort !== 'name'
 
   const clearFilters = () => {
     setQ('')
     setBranch('')
+    setCity('')
     setType('')
     setMaxFee(500000)
     setSort('name')
@@ -71,9 +74,9 @@ export default function Explore() {
   return (
     <div className="space-y-8 pb-12">
       {/* Page Header */}
-      <div className="border-b border-slate-200 pb-5">
+      <div className="page-hero" data-motion="up">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
+          <div className="relative z-10">
             <span className="tag mb-2">Rajasthan Technical Catalog</span>
             <h1 className="font-heading text-3xl font-extrabold text-navy-900 tracking-tight">
               Explore Colleges in Rajasthan
@@ -82,7 +85,7 @@ export default function Explore() {
               Browse demo college profiles and use filters to explore the interface. Fee and cutoff figures are illustrative—not verified REAP data.
             </p>
           </div>
-          <div className="text-right">
+          <div className="relative z-10 rounded-2xl border border-royal-100 bg-white/80 px-5 py-3 text-left shadow-sm backdrop-blur sm:text-right">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
               Showing
             </span>
@@ -93,10 +96,10 @@ export default function Explore() {
         </div>
       </div>
 
-      <div role="note" className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"><strong>Demo dataset notice:</strong> College cards and displayed fee/rank figures are illustrative UI data, not verified current REAP records. Confirm each institution’s admission route and current details from official sources before relying on them.</div>
+      <div role="note" data-motion="right" className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-950"><strong>Demo dataset notice:</strong> College cards and displayed fee/rank figures are illustrative UI data, not verified current REAP records. Confirm each institution’s admission route and current details from official sources before relying on them.</div>
 
       {/* Filter & Search Bar */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-card space-y-4">
+      <div className="rounded-2xl border border-blue-100/90 bg-white/90 p-5 shadow-card backdrop-blur-xl space-y-4" data-motion="left">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
             <Filter size={14} className="text-royal" />
@@ -114,7 +117,7 @@ export default function Explore() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {/* Search Input */}
           <div className="relative">
             <Search size={16} className="absolute left-3.5 top-3 text-slate-400 pointer-events-none" />
@@ -149,6 +152,14 @@ export default function Explore() {
                   {b}
                 </option>
               ))}
+            </select>
+          </div>
+
+          {/* City Filter */}
+          <div>
+            <select className="inp" aria-label="College city" value={city} onChange={e => setCity(e.target.value)}>
+              <option value="">All Cities</option>
+              {cities.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
 
@@ -213,6 +224,11 @@ export default function Explore() {
                 Branch: {branch}
               </span>
             )}
+            {city && (
+              <span className="rounded-md bg-royal-50 border border-royal-200 px-2.5 py-0.5 text-royal-700 font-medium">
+                City: {city}
+              </span>
+            )}
             {type && (
               <span className="rounded-md bg-royal-50 border border-royal-200 px-2.5 py-0.5 text-royal-700 font-medium">
                 Type: {type}
@@ -253,7 +269,7 @@ export default function Explore() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-motion="grid">
           {filteredList.map(college => (
             <CollegeCard
               key={college.id}

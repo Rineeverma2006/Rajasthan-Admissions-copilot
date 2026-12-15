@@ -57,7 +57,7 @@ export default function CollegeModal({ college, onClose }: CollegeModalProps) {
               <Building size={12} /> {college.type}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-navy-900/90 text-white px-2.5 py-0.5 text-xs font-medium backdrop-blur">
-              <MapPin size={12} className="text-gold-400" /> {college.city}, Rajasthan
+              <MapPin size={12} className="text-royal-400" /> {college.city}, Rajasthan
             </span>
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function CollegeModal({ college, onClose }: CollegeModalProps) {
                 {college.name}
               </h2>
               {college.nirfRank && (
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-gold-700 bg-gold-50 border border-gold-200 px-2.5 py-1 rounded-md">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-royal-700 bg-royal-50 border border-royal-200 px-2.5 py-1 rounded-md">
                   <Award size={13} /> {college.nirfRank}
                 </span>
               )}
@@ -128,7 +128,7 @@ export default function CollegeModal({ college, onClose }: CollegeModalProps) {
               <ul className="grid sm:grid-cols-2 gap-2 text-xs text-slate-700">
                 {college.highlights.map(h => (
                   <li key={h} className="flex items-center gap-2 rounded-lg bg-slate-50 p-2 border border-slate-100">
-                    <span className="h-1.5 w-1.5 rounded-full bg-gold-600" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-royal-600" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -137,7 +137,7 @@ export default function CollegeModal({ college, onClose }: CollegeModalProps) {
           )}
 
           {/* Source Disclaimer */}
-          <div className="rounded-lg bg-amber-50/70 border border-amber-200/80 p-3 text-xs text-amber-900 leading-relaxed">
+          <div className="rounded-lg bg-blue-50/70 border border-blue-200/80 p-3 text-xs text-blue-900 leading-relaxed">
             <span className="font-semibold block mb-0.5">Note on Admission Data:</span>
             All cutoff and fee figures shown are illustrative benchmark samples ({college.year}). Candidates must consult official REAP (reap2024.com) / DTE Rajasthan announcements and individual college brochures for final seat matrix and counselling schedules.
           </div>
@@ -149,10 +149,10 @@ export default function CollegeModal({ college, onClose }: CollegeModalProps) {
                 type="button"
                 onClick={() => toggleSaved(college.id)}
                 className={`btn-s text-xs py-2 ${
-                  saved ? 'bg-gold-50 border-gold-300 text-gold-900' : ''
+                  saved ? 'bg-royal-50 border-royal-300 text-royal-900' : ''
                 }`}
               >
-                <Bookmark size={15} className={saved ? 'fill-gold-600 text-gold-600' : ''} />
+                <Bookmark size={15} className={saved ? 'fill-royal-600 text-royal-600' : ''} />
                 {saved ? 'Saved' : 'Save College'}
               </button>
               <button
